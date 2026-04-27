@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uruguay — La Banda Oriental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text-primary: #1a1a18;
+      --text-secondary: #5a5a55;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f6f2;
+      --border: rgba(0,0,0,0.12);
+      --border-hover: rgba(0,0,0,0.25);
+      --blue: #0070C0;
+      --blue-light: #e6f1fb;
+      --blue-dark: #0c447c;
+      --teal-light: #e1f5ee;
+      --teal-dark: #0f6e56;
+      --amber-light: #faeeda;
+      --amber-dark: #854f0b;
+      --green-light: #eaf3de;
+      --green-dark: #3b6d11;
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--blue) 0px, var(--blue) 38px,
+        #fff 38px, #fff 76px
+      );
+    }
+
+    .hero-flag {
+      font-size: 56px;
+      display: block;
+      margin-bottom: 1.25rem;
+      line-height: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-top: 1.25rem;
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 72px 24px 1fr;
+      gap: 0 1rem;
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    .tl-item:not(:last-child) .tl-line {
+      position: absolute;
+      left: calc(72px + 1rem + 11px);
+      top: 18px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .tl-year {
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    .tl-year span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .tl-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tl-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--border-hover);
+      margin-top: 4px;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+
+    .tl-item.featured .tl-dot {
+      background: var(--blue);
+      border-color: var(--blue);
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+    }
+
+    .tl-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tl-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+      font-family: 'Source Serif 4', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-colonia   { background: var(--teal-light);  color: var(--teal-dark); }
+    .tag-independencia { background: var(--blue-light); color: var(--blue-dark); }
+    .tag-batllismo { background: var(--amber-light); color: var(--amber-dark); }
+    .tag-democracia { background: var(--green-light); color: var(--green-dark); }
+
+    .tl-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .tl-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* FOOTER */
+    footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    footer a {
+      font-size: 0.82rem;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* RESPONSIVE */
+    @media (max-width: 520px) {
+      .hero, main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .tl-item { grid-template-columns: 52px 20px 1fr; }
+      .tl-item:not(:last-child) .tl-line { left: calc(52px + 1rem + 9px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <span class="hero-flag">🇺🇾</span>
+    <h1>
+      Uruguay
+      <em>La Banda Oriental</em>
+    </h1>
+    <p>Pequeño en tamaño pero grande en historia — un país que se forjó entre imperios, revoluciones y una democracia pionera en América Latina.</p>
+  </div>
+
+  <main>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-line"></div>
+        <div class="tl-year"><span>~1500</span></div>
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <span class="tag tag-colonia">Pueblos originarios</span>
+          <h3>Los Charrúas y Guaraníes</h3>
+          <p>Antes de la llegada europea, el territorio estaba habitado por los Charrúas, pueblo nómade y guerrero, y por comunidades Guaraníes al norte. Su resistencia marcó profundamente la identidad oriental.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-line"></div>
+        <div class="tl-year"><span>1516</span></div>
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <span class="tag tag-colonia">Colonia</span>
+          <h3>Llegada española y el Río de la Plata</h3>
+          <p>Juan Díaz de Solís llegó al Río de la Plata. El territorio fue disputado por décadas entre España y Portugal. Montevideo fue fundada en 1724 como fuerte español frente a la expansión portuguesa.</p>
+        </div>
+      </div>
+
+      <div class="tl-item featured">
+        <div class="tl-line"></div>
+        <div class="tl-year"><span>1811</span></div>
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <span class="tag tag-independencia">Independencia</span>
+          <h3>Artigas y la Revolución Oriental</h3>
+          <p>José Gervasio Artigas lideró la lucha por la autonomía contra Buenos Aires y luego contra la invasión portuguesa. Fundó la Liga de los Pueblos Libres y es el héroe nacional por excelencia.</p>
+        </div>
+      </div>
+
+      <div class="tl-item featured">
+        <div class="tl-line"></div>
+        <div class="tl-year"><span>1828</span></div>
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <span class="tag tag-independencia">Independencia</span>
+          <h3>República Oriental del Uruguay</h3>
+          <p>Mediante la Convención Preliminar de Paz, mediada por Gran Bretaña, Uruguay nació como Estado independiente — un Estado tapón entre Argentina y Brasil que garantizaba la estabilidad regional.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-line"></div>
+        <div class="tl-year"><span>1903–1915</span></div>
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <span class="tag tag-batllismo">Reforma social</span>
+          <h3>El Batllismo: el Uruguay moderno</h3>
+          <p>José Batlle y Ordóñez transformó Uruguay en un Estado de bienestar pionero: educación laica y gratuita, jornada de 8 horas, divorcio, sufragio femenino y separación de la Iglesia del Estado.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-year"><span>1984</span></div>
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <span class="tag tag-democracia">Democracia</span>
+          <h3>Vuelta a la democracia</h3>
+          <p>Tras once años de dictadura militar (1973–1984), Uruguay retornó a la democracia con las elecciones de noviembre de 1984, consolidándose como uno de los modelos democráticos más sólidos de la región.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Historia de Uruguay · Hecho con ❤️ desde Montevideo</p>
+    <a href="https://github.com" target="_blank">Ver en GitHub</a>
+  </footer>
+
+</body>
+</html>
